@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- htmlaunch:enhanced:v2 -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22hsl(48%2C72%25%2C58%25)%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22hsl(78%2C72%25%2C44%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22ui-sans-serif%2Csystem-ui%2C-apple-system%2CSegoe%20UI%2Csans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#14467b">
+<meta name="description" content="Smart Sharing &amp; Our Kindness Tree Game | deployed with HTMLaunch">
+<link rel="canonical" href="https://Macthesmalwa.github.io/smart-sharing-our-kindness-tree-game/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Smart Sharing &amp; Our Kindness Tree Game">
+<meta property="og:title" content="Smart Sharing &amp; Our Kindness Tree Game">
+<meta property="og:description" content="Smart Sharing &amp; Our Kindness Tree Game | deployed with HTMLaunch">
+<meta property="og:url" content="https://Macthesmalwa.github.io/smart-sharing-our-kindness-tree-game/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Fsmart-sharing-our-kindness-tree-game%2F?w=1200&h=630">
+<meta property="og:image:alt" content="Smart Sharing &amp; Our Kindness Tree Game">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Smart Sharing &amp; Our Kindness Tree Game">
+<meta name="twitter:description" content="Smart Sharing &amp; Our Kindness Tree Game | deployed with HTMLaunch">
+<meta name="twitter:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Fsmart-sharing-our-kindness-tree-game%2F?w=1200&h=630">
+<meta name="twitter:image:alt" content="Smart Sharing &amp; Our Kindness Tree Game">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Sharing & Our Kindness Tree Game</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Comic Sans MS", system-ui, sans-serif;
+      background: linear-gradient(135deg, #fef08a 0%, #fbcfe8 38%, #bae6fd 72%, #bbf7d0 100%);
+      min-height: 100vh;
+      color: #1f2937;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 820px;
+    }
+
+    .topbar {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 22px;
+      padding: 14px 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      border: 3px solid #16a34a;
+    }
+
+    .title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #15803d;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .badge-q { background: #0284c7; }
+    .badge-score { background: #16a34a; }
+    .badge-streak { background: #f59e0b; }
+
+    .mute-btn {
+      background: #7c3aed;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tree-banner {
+      background: rgba(255, 255, 255, 0.9);
+      border: 3px solid #86efac;
+      border-radius: 20px;
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-weight: 800;
+      color: #166534;
+    }
+
+    .leaves-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 1.25rem;
+      min-height: 28px;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 15px;
+      background: #fff;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 2px solid #16a34a;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22c55e, #0ea5e9, #f59e0b, #ec4899);
+      transition: width 0.35s ease;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 28px 24px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
+      border: 4px solid #fff;
+      text-align: center;
+    }
+
+    .round-pill {
+      display: inline-block;
+      background: linear-gradient(90deg, #16a34a, #0ea5e9);
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      letter-spacing: 0.03em;
+    }
+
+    .emoji-hero {
+      font-size: 4rem;
+      margin: 6px 0 8px;
+      animation: bounce 1.8s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .question-text {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #1e293b;
+      margin: 10px 0 22px;
+      line-height: 1.35;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .opt-btn {
+      border: none;
+      border-radius: 18px;
+      padding: 18px 16px;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.2s;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    .opt-btn:hover:not(:disabled) { transform: translateY(-3px); }
+    .opt-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    .opt-0 { background: linear-gradient(135deg, #16a34a, #15803d); }
+    .opt-1 { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+    .opt-2 { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+    .opt-3 { background: linear-gradient(135deg, #ec4899, #db2777); }
+
+    .opt-btn.correct {
+      background: linear-gradient(135deg, #22c55e, #166534) !important;
+      outline: 4px solid #bbf7d0;
+    }
+
+    .opt-btn.wrong {
+      background: linear-gradient(135deg, #ef4444, #991b1b) !important;
+      opacity: 0.72;
+    }
+
+    .opt-btn:disabled { cursor: default; }
+
+    .feedback {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.good { background: #dcfce7; color: #166534; border: 2px solid #86efac; }
+    .feedback.bad { background: #fee2e2; color: #991b1b; border: 2px solid #fca5a5; }
+
+    .action-btn {
+      margin-top: 18px;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 30px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(90deg, #16a34a, #0ea5e9);
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.35);
+    }
+
+    .action-btn:hover { transform: scale(1.04); }
+
+    .hidden { display: none !important; }
+
+    .summary-box {
+      background: #fef9c3;
+      border: 3px dashed #16a34a;
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin: 16px 0;
+      text-align: left;
+      font-size: 1rem;
+    }
+
+    .summary-box ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -12px;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      pointer-events: none;
+      animation: fall 2.6s linear forwards;
+      z-index: 99;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="title">🌳 Smart Sharing & Kindness Tree Game</div>
+      <div class="stats">
+        <span class="badge badge-q" id="qBadge">Q 0 / 16</span>
+        <span class="badge badge-score" id="scoreBadge">⭐ 0</span>
+        <span class="badge badge-streak" id="streakBadge">🔥 0</span>
+        <button class="mute-btn" id="soundToggle">🔊 Sound ON</button>
+      </div>
+    </div>
+
+    <div class="tree-banner">
+      <div>🍃 Your Kindness Tree Leaves: <span id="leafCount">0</span></div>
+      <div class="leaves-row" id="leavesRow"></div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Start Screen -->
+    <div class="card" id="startScreen">
+      <div class="emoji-hero">🌳🍃💚</div>
+      <h1 style="margin:6px 0; color:#15803d;">Be Well • Grade 1 Revision Game</h1>
+      <p style="font-size:1.08rem; color:#475569; margin:10px 0 16px;">
+        Grow your <strong>Kindness Tree</strong> one leaf at a time through <strong>Smart Sharing</strong>, <strong>Lesson 11: The Ladder of Kindness</strong>, and <strong>Lesson 12: Our Kindness Tree</strong>!
+      </p>
+      <div class="summary-box">
+        <strong>What's inside:</strong>
+        <ul>
+          <li>Round 1: Smart Sharing — True or False</li>
+          <li>Round 2: Lesson 12 — Our Kindness Tree (Words to Know)</li>
+          <li>Round 3: Kind Action (🍃) or Not Kind (❌)?</li>
+          <li>Round 4: Why Does Our Kindness Tree Grow Bigger? & Ladder Check</li>
+        </ul>
+      </div>
+      <button class="action-btn" id="startBtn">🚀 Start Game</button>
+    </div>
+
+    <!-- Game Screen -->
+    <div class="card hidden" id="gameScreen">
+      <div class="round-pill" id="roundPill">Round 1</div>
+      <div class="emoji-hero" id="qEmoji">🌳</div>
+      <div class="question-text" id="qText">Question</div>
+      <div class="options" id="optionsWrap"></div>
+      <div class="feedback" id="feedbackBox"></div>
+      <button class="action-btn hidden" id="nextBtn">Next Question ➡️</button>
+    </div>
+
+    <!-- End Screen -->
+    <div class="card hidden" id="endScreen">
+      <div class="emoji-hero">🏆🌳🎉</div>
+      <h2 style="font-size:2rem; color:#15803d; margin:6px 0;" id="endTitle">Big Kindness Tree!</h2>
+      <p style="font-size:1.25rem; font-weight:800;" id="endScoreText"></p>
+      <p style="font-size:1.05rem; color:#475569;" id="endMsg"></p>
+      <div class="leaves-row" id="endLeavesRow" style="justify-content:center; margin:12px 0;"></div>
+      <button class="action-btn" id="restartBtn">🔄 Play Again</button>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      // Round 1: Smart Sharing - True or False (Page 17)
+      {
+        round: "Round 1: Smart Sharing (True or False)",
+        emoji: "💚",
+        q: "In Smart Sharing, we say: \"May you be happy.\"",
+        options: ["True", "False"],
+        ans: 0,
+        explain: "True! In Smart Sharing, we wish good for others and for ourselves."
+      },
+      {
+        round: "Round 1: Smart Sharing (True or False)",
+        emoji: "🤝",
+        q: "In Smart Sharing, we wish good only for others.",
+        options: ["True", "False"],
+        ans: 1,
+        explain: "False! We wish good for others AND for ourselves."
+      },
+      {
+        round: "Round 1: Smart Sharing (True or False)",
+        emoji: "🍎",
+        q: "\"May I be healthy\" is a wish for me.",
+        options: ["True", "False"],
+        ans: 0,
+        explain: "True! \"May I be healthy\" is a wish for yourself."
+      },
+
+      // Round 2: Lesson 12 - Our Kindness Tree Words to Know (Page 18)
+      {
+        round: "Round 2: Our Kindness Tree • Words to Know",
+        emoji: "🌳",
+        q: "What is a 'kindness tree'?",
+        options: ["It grows with every kind act", "A toy you put in your pocket", "A loud bell"],
+        ans: 0,
+        explain: "A kindness tree grows with every kind act!"
+      },
+      {
+        round: "Round 2: Our Kindness Tree • Words to Know",
+        emoji: "🌱",
+        q: "What does 'grow' mean?",
+        options: ["Get bigger", "Disappear", "Sleep all day"],
+        ans: 0,
+        explain: "Grow means to get bigger!"
+      },
+      {
+        round: "Round 2: Our Kindness Tree • Words to Know",
+        emoji: "🍃",
+        q: "What is a 'leaf' on our kindness tree?",
+        options: ["One leaf for each kind act", "A math ruler", "A rainy cloud"],
+        ans: 0,
+        explain: "We add one leaf for each kind act!"
+      },
+      {
+        round: "Round 2: Our Kindness Tree • Words to Know",
+        emoji: "🔢",
+        q: "What does 'count' mean?",
+        options: ["Find how many", "Draw a car", "Close your eyes"],
+        ans: 0,
+        explain: "Count means to find how many!"
+      },
+
+      // Round 3: Our Kindness Tree - Leaf (kind) or X (not kind) (Page 19)
+      {
+        round: "Round 3: Kind Leaf (🍃) or Not Kind (❌)?",
+        emoji: "🙏",
+        q: "You say sorry when you make a mistake.",
+        options: ["🍃 Leaf (kind)", "❌ X (not kind)"],
+        ans: 0,
+        explain: "Saying sorry when you make a mistake is kind — add a leaf!"
+      },
+      {
+        round: "Round 3: Kind Leaf (🍃) or Not Kind (❌)?",
+        emoji: "🛑",
+        q: "You push your friend in the line.",
+        options: ["🍃 Leaf (kind)", "❌ X (not kind)"],
+        ans: 1,
+        explain: "Pushing your friend in line is not kind."
+      },
+      {
+        round: "Round 3: Kind Leaf (🍃) or Not Kind (❌)?",
+        emoji: "🖍️",
+        q: "You share your crayons.",
+        options: ["🍃 Leaf (kind)", "❌ X (not kind)"],
+        ans: 0,
+        explain: "Sharing your crayons is kind — add a leaf!"
+      },
+      {
+        round: "Round 3: Kind Leaf (🍃) or Not Kind (❌)?",
+        emoji: "🧸",
+        q: "You take your friend's toy without asking.",
+        options: ["🍃 Leaf (kind)", "❌ X (not kind)"],
+        ans: 1,
+        explain: "Taking a toy without asking is not kind."
+      },
+
+      // Round 4: Kindness Tree & Ladder of Kindness (Pages 15 & 20)
+      {
+        round: "Round 4: Why Does Our Kindness Tree Grow Bigger?",
+        emoji: "🌿",
+        q: "Why does our kindness tree grow bigger?",
+        options: ["We water it every day.", "We do more kind things.", "We paint it green."],
+        ans: 1,
+        explain: "The more kind things we do, the bigger our kindness tree grows!"
+      },
+      {
+        round: "Round 4: My Kindness Checklist",
+        emoji: "👂",
+        q: "Which one is on My Kindness Checklist?",
+        options: ["Listen when someone is talking", "Ignore a new student", "Keep all toys secret"],
+        ans: 0,
+        explain: "We can say sorry, help a friend, invite someone to play, listen, and share!"
+      },
+      {
+        round: "Round 4: Lesson 11 • Ladder of Kindness",
+        emoji: "🪜",
+        q: "In The Ladder of Kindness, every kind action is...",
+        options: ["One more step up", "A step backward", "A reason to stop"],
+        ans: 0,
+        explain: "Every kind action is one more step up the ladder of kindness!"
+      },
+      {
+        round: "Round 4: Lesson 11 • I Can",
+        emoji: "👋",
+        q: "Kind actions start with 'I can': I can help, I can share, and I can...",
+        options: ["welcome a new student", "push in line", "shout at friends"],
+        ans: 0,
+        explain: "I can help, I can share, and I can welcome a new student!"
+      },
+      {
+        round: "Round 4: Smart Sharing Wish",
+        emoji: "✨",
+        q: "Complete the Smart Sharing wish: \"May you be happy, kind, and ___.\"",
+        options: ["healthy", "angry", "late"],
+        ans: 0,
+        explain: "May you be happy, kind, and healthy! May I be happy, kind, and healthy!"
+      }
+    ];
+
+    const COMPLIMENTS = [
+      "Awesome job!",
+      "Another leaf on your kindness tree!",
+      "Superstar!",
+      "You are so kind!",
+      "Brilliant answer!",
+      "Hooray! Your tree is growing!",
+      "Fantastic work!"
+    ];
+
+    const ENCOURAGEMENTS = [
+      "It's okay! Try again!",
+      "Good try! Keep growing!",
+      "Nice effort! You've got this!"
+    ];
+
+    const LEAF_EMOJIS = ["🍃", "🌿", "🍂", "🍀", "🌱"];
+
+    let idx = 0;
+    let score = 0;
+    let streak = 0;
+    let soundOn = true;
+    let audioCtx = null;
+
+    const startScreen = document.getElementById("startScreen");
+    const gameScreen = document.getElementById("gameScreen");
+    const endScreen = document.getElementById("endScreen");
+    const startBtn = document.getElementById("startBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const restartBtn = document.getElementById("restartBtn");
+    const soundToggle = document.getElementById("soundToggle");
+
+    const qBadge = document.getElementById("qBadge");
+    const scoreBadge = document.getElementById("scoreBadge");
+    const streakBadge = document.getElementById("streakBadge");
+    const leafCount = document.getElementById("leafCount");
+    const leavesRow = document.getElementById("leavesRow");
+    const endLeavesRow = document.getElementById("endLeavesRow");
+    const progressBar = document.getElementById("progressBar");
+
+    const roundPill = document.getElementById("roundPill");
+    const qEmoji = document.getElementById("qEmoji");
+    const qText = document.getElementById("qText");
+    const optionsWrap = document.getElementById("optionsWrap");
+    const feedbackBox = document.getElementById("feedbackBox");
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function playTone(freq, duration, type = "sine", delay = 0) {
+      if (!soundOn) return;
+      ensureAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function playCorrectSound() {
+      playTone(523.25, 0.14, "triangle", 0);
+      playTone(659.25, 0.14, "triangle", 0.1);
+      playTone(783.99, 0.22, "triangle", 0.2);
+    }
+
+    function playWrongSound() {
+      playTone(260, 0.18, "sawtooth", 0);
+      playTone(200, 0.25, "sawtooth", 0.14);
+    }
+
+    function playWinSound() {
+      playTone(523.25, 0.15, "triangle", 0);
+      playTone(659.25, 0.15, "triangle", 0.12);
+      playTone(783.99, 0.15, "triangle", 0.24);
+      playTone(1046.5, 0.4, "triangle", 0.36);
+    }
+
+    function speak(text) {
+      if (!soundOn || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 1.0;
+      u.pitch = 1.15;
+      u.lang = "en-US";
+      window.speechSynthesis.speak(u);
+    }
+
+    function launchConfetti(count = 26) {
+      const colors = ["#22c55e", "#0ea5e9", "#f59e0b", "#ec4899", "#84cc16", "#f43f5e"];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.background = colors[i % colors.length];
+        el.style.animationDuration = (1.8 + Math.random() * 1.4) + "s";
+        el.style.transform = `rotate(${Math.random() * 360}deg)`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+      }
+    }
+
+    function addLeafToTree() {
+      const leaf = LEAF_EMOJIS[score % LEAF_EMOJIS.length];
+      const span = document.createElement("span");
+      span.textContent = leaf;
+      leavesRow.appendChild(span);
+      leafCount.textContent = score;
+    }
+
+    function resetTree() {
+      leavesRow.innerHTML = "";
+      endLeavesRow.innerHTML = "";
+      leafCount.textContent = "0";
+    }
+
+    function updateHUD() {
+      qBadge.textContent = `Q ${Math.min(idx + 1, QUESTIONS.length)} / ${QUESTIONS.length}`;
+      scoreBadge.textContent = `⭐ ${score}`;
+      streakBadge.textContent = `🔥 ${streak}`;
+      progressBar.style.width = `${(idx / QUESTIONS.length) * 100}%`;
+    }
+
+    function showQuestion() {
+      const item = QUESTIONS[idx];
+      roundPill.textContent = item.round;
+      qEmoji.textContent = item.emoji;
+      qText.textContent = item.q;
+      optionsWrap.innerHTML = "";
+      feedbackBox.className = "feedback";
+      feedbackBox.textContent = "";
+      nextBtn.classList.add("hidden");
+
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = `opt-btn opt-${i % 4}`;
+        btn.textContent = opt;
+        btn.addEventListener("click", () => handleAnswer(i, btn));
+        optionsWrap.appendChild(btn);
+      });
+
+      updateHUD();
+    }
+
+    function handleAnswer(choice, clickedBtn) {
+      const item = QUESTIONS[idx];
+      const buttons = optionsWrap.querySelectorAll("button");
+      buttons.forEach(b => (b.disabled = true));
+
+      if (choice === item.ans) {
+        score++;
+        streak++;
+        addLeafToTree();
+        clickedBtn.classList.add("correct");
+        const praise = COMPLIMENTS[Math.floor(Math.random() * COMPLIMENTS.length)];
+        feedbackBox.className = "feedback show good";
+        feedbackBox.textContent = `🍃 ${praise} ${item.explain}`;
+        playCorrectSound();
+        launchConfetti(22);
+        speak(praise);
+      } else {
+        streak = 0;
+        clickedBtn.classList.add("wrong");
+        buttons[item.ans].classList.add("correct");
+        const enc = ENCOURAGEMENTS[Math.floor(Math.random() * ENCOURAGEMENTS.length)];
+        feedbackBox.className = "feedback show bad";
+        feedbackBox.textContent = `💡 ${enc} ${item.explain}`;
+        playWrongSound();
+        speak(enc);
+      }
+
+      scoreBadge.textContent = `⭐ ${score}`;
+      streakBadge.textContent = `🔥 ${streak}`;
+      nextBtn.textContent = idx === QUESTIONS.length - 1 ? "See My Kindness Tree! 🌳" : "Next Question ➡️";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function finishGame() {
+      gameScreen.classList.add("hidden");
+      endScreen.classList.remove("hidden");
+      progressBar.style.width = "100%";
+      const pct = Math.round((score / QUESTIONS.length) * 100);
+      document.getElementById("endScoreText").textContent = `You grew ${score} leaves out of ${QUESTIONS.length} (${pct}%)!`;
+      endLeavesRow.innerHTML = leavesRow.innerHTML;
+
+      let title = "Big Kindness Tree! 🌳";
+      let msg = "May you be happy, kind, and healthy!";
+      if (pct === 100) {
+        title = "Forest Champion! 🏆";
+        msg = "Every single leaf is on your Kindness Tree!";
+      } else if (pct < 60) {
+        title = "Keep Growing! 🌱";
+        msg = "Every kind act adds another leaf. Play again to grow it bigger!";
+      }
+      document.getElementById("endTitle").textContent = title;
+      document.getElementById("endMsg").textContent = msg;
+      playWinSound();
+      launchConfetti(60);
+      speak(`${title} You grew ${score} leaves!`);
+    }
+
+    startBtn.addEventListener("click", () => {
+      ensureAudio();
+      idx = 0;
+      score = 0;
+      streak = 0;
+      resetTree();
+      startScreen.classList.add("hidden");
+      endScreen.classList.add("hidden");
+      gameScreen.classList.remove("hidden");
+      showQuestion();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      idx++;
+      if (idx >= QUESTIONS.length) finishGame();
+      else showQuestion();
+    });
+
+    restartBtn.addEventListener("click", () => {
+      idx = 0;
+      score = 0;
+      streak = 0;
+      resetTree();
+      endScreen.classList.add("hidden");
+      gameScreen.classList.remove("hidden");
+      showQuestion();
+    });
+
+    soundToggle.addEventListener("click", () => {
+      soundOn = !soundOn;
+      soundToggle.textContent = soundOn ? "🔊 Sound ON" : "🔇 Sound OFF";
+      if (!soundOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+  </script>
+</body>
+</html>
+
